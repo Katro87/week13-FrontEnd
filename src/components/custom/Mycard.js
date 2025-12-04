@@ -1,9 +1,8 @@
+'use client';
 import React from 'react'
 import {
     Card,
-    CardAction,
     CardContent,
-    CardDescription,
     CardFooter,
     CardHeader,
     CardTitle,
@@ -11,26 +10,40 @@ import {
 import { Mydialog } from './Mydialog'
 import { Alert } from './Alert'
 
-function MyCard({ blog }) {
-    return (
-        <div className='w-full '>
+function MyCard({ blog, onBlogUpdated }) {
+    const handleEditSuccess = () => {
+        console.log('Edit successful');
+        if (onBlogUpdated) onBlogUpdated();
+    };
 
-            <Card>
+    const handleDeleteSuccess = () => {
+        console.log('Delete successful');
+        if (onBlogUpdated) onBlogUpdated();
+    };
+
+    return (
+        <div className='w-full h-full'>
+            <Card className="h-full flex flex-col">
                 <CardHeader>
-                    <CardTitle>{blog}</CardTitle>
+                    <CardTitle>{blog.title}</CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <p>That’s totally doable — and I’ll show you how
-                         to set up an AI model locally so it works
-                          without an internet connection, plus how to
-                           connect it to your website frontend.</p>
+                <CardContent className="flex-grow">
+                    <p className="line-clamp-4">{blog.description}</p>
+                    <div className="mt-2 text-xs text-gray-500">
+                        ID: {blog.id}
+                    </div>
                 </CardContent>
-                <CardFooter>
+                <CardFooter className="flex justify-between">
                     <Mydialog 
-                     name="Edit"
-                     edit="Edit Blog?"
+                        name="Edit"
+                        edit="Edit Blog"
+                        blog={blog}
+                        onSave={handleEditSuccess}
                     />
-                    <Alert />
+                    <Alert 
+                        onConfirm={handleDeleteSuccess}
+                        blogId={blog.id}  // Pass blog.id here
+                    />
                 </CardFooter>
             </Card>
         </div>
